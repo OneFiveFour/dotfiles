@@ -3,23 +3,9 @@
 -- HYPER = CTRL + SUPER + ALT, bei dir auf Caps Lock.
 -- Fokus: HYPER + Pfeil; Verschieben: HYPER + SHIFT + Pfeil.
 -- Am linken Ende der Scrolling-Reihe wechselt der Fokus zum linken Monitor.
---
--- LINKS: DP-3, Hochkant, Dwindle-Tiling.
--- RECHTS: DP-4, Hauptmonitor, horizontales Scrolling mit voller Fensterbreite.
--- Die Regeln bestimmen die Aufteilung vorhandener/neuer Fenster pro Monitor.
--- Es gibt derzeit keine feste Zuordnung einzelner Apps zu links oder rechts.
 
--- Feste Monitoridentitaeten, unabhaengig von DisplayPort-Nummern.
-hl.monitor({
-    output = "desc:LG Electronics LG IPS QHD 207NTPC4P696",
-    mode = "2560x1440@59.95", position = "0x0", scale = 1,
-    transform = 1, supports_hdr = -1, vrr = 0, bitdepth = 8, cm = "srgb",
-})
-hl.monitor({
-    output = "desc:LG Electronics LG IPS QHD 207NTVS4P719",
-    mode = "2560x1440@59.95", position = "1440x579", scale = 1,
-    transform = 0, vrr = 0, bitdepth = 8, cm = "srgb",
-})
+-- Monitorregeln aus nwg-displays.
+require("monitors")
 
 -- Aufteilung, Abstaende und Verhalten am Monitorrand.
 hl.config({
