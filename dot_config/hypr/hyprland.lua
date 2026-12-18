@@ -10,9 +10,6 @@ hl.config({
         kb_variant = "altgr-weur",
         kb_options = "",
     },
-    cursor = {
-        no_hardware_cursors = 1,
-    },
     decoration = {
         rounding = 16,
         blur = {
