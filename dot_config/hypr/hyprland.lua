@@ -49,17 +49,21 @@ end)
 
 -- Screenshot-Bereich auswaehlen, speichern und in die Zwischenablage kopieren.
 hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("hyprshot -m region -o /home/florian/Screenshots"))
+hl.bind("SUPER + ALT + C", hl.dsp.exec_cmd("hyprpicker -a -f hex"))
 
 -- Vorhandene Anwendung auf ihrem aktuellen Workspace fokussieren.
 -- Bei mehreren Fenstern gewinnt das zuletzt benutzte Fenster.
 -- Auf dem bereits aktiven Buchstaben-Workspace bleiben andere Apps unveraendert.
 -- Ausnahme T: dort bei jedem erneuten Druecken ein neues Terminal oeffnen.
 -- Sonst nur ohne vorhandenes Fenster auf dem Buchstaben-Workspace starten.
+-- Mit SHIFT dieselbe Anwendung direkt auf dem aktuellen Workspace starten.
 local function bind_app_workspace(key, command, classes)
-    local workspace = "name:" .. key
+    hl.bind("SUPER + SHIFT + " .. key, hl.dsp.exec_cmd(command))
     hl.bind("SUPER + " .. key, function ()
+        local name = key
+        local workspace = "name:" .. name
         local active_workspace = hl.get_active_workspace()
-        local on_app_workspace = active_workspace and active_workspace.name == key
+        local on_app_workspace = active_workspace and active_workspace.name == name
         if key == "T" and on_app_workspace then
             hl.exec_cmd(command, { workspace = workspace })
             return
@@ -101,7 +105,8 @@ hl.bind("Super_R", hl.dsp.exec_cmd("pkill -x rofi || /home/florian/.local/bin/ro
 hl.bind("SUPER + N", hl.dsp.exec_cmd("quickshell ipc -c rightbar call panel toggle notifications"))
 -- Manuell sperren, ohne Anmeldefrist und ohne Einblendanimation.
 hl.bind("SUPER + L", hl.dsp.exec_cmd("pgrep -x hyprlock > /dev/null || hyprlock --grace 0 --no-fade-in"))
-hl.bind("CTRL + SUPER + ALT + SHIFT + E", hl.dsp.exit())
+-- Sitzung beenden; E bleibt als Workspace verfuegbar.
+hl.bind("CTRL + SUPER + ALT + SHIFT + Escape", hl.dsp.exit())
 
 -- Kurze Einblendung fuer Launcher und Layer-Oberflaechen (120 ms).
 hl.animation({ leaf = "layersIn", enabled = true, speed = 1.2, bezier = "default" })
