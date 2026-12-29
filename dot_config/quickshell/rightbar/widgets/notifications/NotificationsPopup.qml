@@ -69,6 +69,7 @@ ScrollView {
                         }
                         ActionButton {
                             text: "×"
+                            tooltipText: "Benachrichtigung schließen"
                             implicitHeight: 26
                             implicitWidth: 26
                             leftPadding: 0
@@ -120,6 +121,7 @@ ScrollView {
                                     Layout.maximumHeight: 40
                                     visible: actionLabel.length > 0 || modelData.identifier === "default"
                                     text: actionLabel || (modelData.identifier === "default" ? "Öffnen" : "")
+                                    tooltipText: text
                                     onClicked: {
                                         view.shellRoot.activateNotification(notificationCard.modelData, modelData);
                                     }

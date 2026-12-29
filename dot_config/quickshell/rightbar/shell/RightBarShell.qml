@@ -20,7 +20,19 @@ import Quickshell.Services.Notifications
 
 ShellRoot {
     id: root
-    property var targetScreen: Quickshell.screens.find(s => s.name === "DP-4") ?? null
+    // Bildschirmgeometrie statt Anschlussnamen: folgt auch Umstecken und Layoutänderungen.
+    property var targetScreen: {
+        let rightmost = null;
+        let rightEdge = -Infinity;
+        for (const screen of Quickshell.screens) {
+            const edge = screen.x + screen.width;
+            if (edge > rightEdge) {
+                rightmost = screen;
+                rightEdge = edge;
+            }
+        }
+        return rightmost;
+    }
     property string popupName: ""
     property var anchorButton: notificationButton
     property var applications: []
@@ -52,6 +64,11 @@ ShellRoot {
     }
     function closePopup() {
         popupName = "";
+    }
+    function activateApp(app) {
+        const request = { action: "focus-app", pid: app.pid, start: app.start };
+        closePopup();
+        Qt.callLater(() => root.command(request));
     }
     function openPopup(name, button) {
         if (popupName === name) {
@@ -186,6 +203,7 @@ ShellRoot {
         }
         function status(): string {
             return JSON.stringify({
+                screen: root.targetScreen ? root.targetScreen.name : null,
                 popup: root.popupName,
                 apps: root.applications.length,
                 notifications: root.history.length,
@@ -236,7 +254,7 @@ ShellRoot {
             const barPoint = powerButton.mapToItem(bar.contentItem, 0, 0);
             const buttons = root.popupName === "power" && view.item ? view.item.buttonPositions() : null;
             if (buttons) {
-                for (const key of ["lock", "logout"]) {
+                for (const key of Object.keys(buttons)) {
                     buttons[key].x += popupCard.x + view.x + popupMotion.offsetX;
                     buttons[key].y += popupCard.y + view.y;
                 }
@@ -319,7 +337,7 @@ ShellRoot {
                 BarButton {
                     id: powerButton
                     icon: "power"
-                    label: "Klick: Ausschalten · Hover: Sperren / Abmelden"
+                    label: "Klick: Ausschalten · Hover: Sperren / Abmelden / Neu Starten"
                     selected: root.popupName === "power"
                     color: hovered ? Theme.surface : "transparent"
                     onClicked: {
@@ -509,7 +527,7 @@ ShellRoot {
             // Ohne sichtbare Card die Power-Buttons direkt an der Button-Oberkante ausrichten.
             readonly property real insetY: compactPower ? 0 : powerMenu ? 8 : 20
             readonly property bool compactPower: powerMenu && view.item && !view.item.pendingLogout && root.errorText === ""
-            width: powerMenu ? Math.max(2 * Theme.buttonSize + 12, view.item ? view.item.implicitWidth : 0) : 390
+            width: powerMenu ? Math.max(3 * Theme.buttonSize + 24, view.item ? view.item.implicitWidth : 0) : 390
             height: Math.min(popup.height - 24, Math.max(powerMenu ? 0 : 80, (view.item ? view.item.implicitHeight : 100) + 2 * insetY + (root.errorText ? errorLabel.implicitHeight + 12 : 0)))
             anchors.right: parent.right
             // Leistenbutton beginnt 12px rechts vom Leistenrand: gleicher Abstand wie in der Reihe.

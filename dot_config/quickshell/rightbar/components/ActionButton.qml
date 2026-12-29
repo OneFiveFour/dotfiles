@@ -6,6 +6,7 @@ Button {
     id: control
     property bool destructive: false
     property bool selected: false
+    property string tooltipText: ""
     implicitHeight: 40
     hoverEnabled: true
     font.family: Theme.font
@@ -25,5 +26,27 @@ Button {
         horizontalAlignment: Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter
         elide: Text.ElideRight
+    }
+    ToolTip {
+        id: tooltip
+        visible: control.hovered && control.tooltipText.length > 0
+        delay: 650
+        text: control.tooltipText
+        padding: 10
+        width: Math.min(340, implicitWidth)
+        contentItem: Text {
+            text: tooltip.text
+            textFormat: Text.PlainText
+            wrapMode: Text.Wrap
+            color: Theme.text
+            font.family: Theme.font
+            font.pixelSize: 12
+        }
+        background: Rectangle {
+            color: Theme.panel
+            radius: 8
+            border.width: 1
+            border.color: Theme.border
+        }
     }
 }

@@ -1,0 +1,32 @@
+[Default Applications]
+x-scheme-handler/tuta=tutanota-desktop.desktop
+image/jpeg=com.interversehq.qView.desktop
+image/png=com.interversehq.qView.desktop
+x-scheme-handler/codex=chatgpt.desktop
+text/markdown=org.gnome.TextEditor.desktop
+image/webp=com.interversehq.qView.desktop
+inode/directory=io.github.lgse.Strata.desktop
+text/html=app.zen_browser.zen.desktop
+x-scheme-handler/http=app.zen_browser.zen.desktop
+x-scheme-handler/https=app.zen_browser.zen.desktop
+x-scheme-handler/about=app.zen_browser.zen.desktop
+x-scheme-handler/unknown=app.zen_browser.zen.desktop
+application/yaml=org.gnome.TextEditor.desktop
+text/plain=org.gnome.TextEditor.desktop
+application/x-php=org.gnome.TextEditor.desktop
+text/css=org.gnome.TextEditor.desktop
+video/mp4=org.videolan.VLC.desktop
+application/pdf=org.gnome.Papers.desktop
+application/xml=org.gnome.TextEditor.desktop
+
+[Added Associations]
+image/jpeg=org.nomacs.ImageLounge.desktop;com.interversehq.qView.desktop;
+image/png=com.interversehq.qView.desktop;
+text/markdown=org.gnome.TextEditor.desktop;
+image/webp=com.interversehq.qView.desktop;
+application/yaml=org.gnome.TextEditor.desktop;
+application/x-php=org.gnome.TextEditor.desktop;
+text/css=org.gnome.TextEditor.desktop;
+video/mp4=org.videolan.VLC.desktop;
+application/pdf=org.gnome.Papers.desktop;
+application/xml=org.gnome.TextEditor.desktop;

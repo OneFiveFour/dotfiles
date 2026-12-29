@@ -1,0 +1,209 @@
+[org/erikreider/swaync]
+dnd-state=false
+
+[org/gnome/Ptyxis]
+default-profile-uuid='95cd49245d65bd81a6863d226ae5c765'
+profile-uuids=['95cd49245d65bd81a6863d226ae5c765']
+window-size=(uint32 125, uint32 39)
+
+[org/gnome/desktop/app-folders]
+folder-children=['System', 'Utilities', 'YaST', 'Pardus']
+
+[org/gnome/desktop/app-folders/folders/Pardus]
+categories=['X-Pardus-Apps']
+name='X-Pardus-Apps.directory'
+translate=true
+
+[org/gnome/desktop/app-folders/folders/System]
+apps=['org.gnome.baobab.desktop', 'org.gnome.DiskUtility.desktop', 'org.freedesktop.MalcontentControl.desktop', 'org.gnome.tweaks.desktop']
+name='X-GNOME-Shell-System.directory'
+translate=true
+
+[org/gnome/desktop/app-folders/folders/Utilities]
+apps=['org.gnome.Decibels.desktop', 'org.gnome.Papers.desktop', 'org.gnome.FileRoller.desktop', 'org.gnome.Loupe.desktop', 'org.gnome.Showtime.desktop']
+name='X-GNOME-Shell-Utilities.directory'
+translate=true
+
+[org/gnome/desktop/app-folders/folders/YaST]
+categories=['X-SuSE-YaST']
+name='suse-yast.directory'
+translate=true
+
+[org/gnome/desktop/background]
+color-shading-type='solid'
+picture-options='zoom'
+picture-uri='file:///usr/share/backgrounds/gnome/balls-l.jxl'
+picture-uri-dark='file:///usr/share/backgrounds/gnome/balls-d.jxl'
+primary-color='#3C3635'
+secondary-color='#E4DAC4'
+
+[org/gnome/desktop/break-reminders/eyesight]
+play-sound=true
+
+[org/gnome/desktop/break-reminders/movement]
+duration-seconds=uint32 300
+interval-seconds=uint32 1800
+play-sound=true
+
+[org/gnome/desktop/input-sources]
+mru-sources=[('xkb', 'de'), ('xkb', 'us')]
+per-window=false
+show-all-sources=true
+sources=[('xkb', 'us+altgr-weur')]
+xkb-options=@as []
+
+[org/gnome/desktop/interface]
+color-scheme='prefer-dark'
+cursor-size=24
+cursor-theme='default'
+enable-animations=true
+enable-hot-corners=false
+font-antialiasing='grayscale'
+gtk-theme='adw-gtk3-dark'
+toolkit-accessibility=false
+
+[org/gnome/desktop/notifications]
+application-children=['gnome-power-panel', 'tutanota-desktop', 'com-heroicgameslauncher-hgl', 'app-zen-browser-zen', 'org-onlyoffice-desktopeditors', 'gnome-printers-panel', 'firefox', 'org-gnome-nautilus', 'org-gnome-tweaks', 'org-mozilla-thunderbird-esr', 'org-gnome-diskutility', 'org-signal-signal', 'gitcomet', 'com-mitchellh-ghostty', 'chatgpt', 'com-valvesoftware-steam', 'gnome-about-panel', 'org-gnome-showtime', 'com-prusa3d-prusaslicer']
+
+[org/gnome/desktop/notifications/application/app-zen-browser-zen]
+application-id='app.zen_browser.zen.desktop'
+
+[org/gnome/desktop/notifications/application/chatgpt]
+application-id='chatgpt.desktop'
+
+[org/gnome/desktop/notifications/application/com-heroicgameslauncher-hgl]
+application-id='com.heroicgameslauncher.hgl.desktop'
+
+[org/gnome/desktop/notifications/application/com-mitchellh-ghostty]
+application-id='com.mitchellh.ghostty.desktop'
+
+[org/gnome/desktop/notifications/application/com-prusa3d-prusaslicer]
+application-id='com.prusa3d.PrusaSlicer.desktop'
+
+[org/gnome/desktop/notifications/application/com-valvesoftware-steam]
+application-id='com.valvesoftware.Steam.desktop'
+
+[org/gnome/desktop/notifications/application/firefox]
+application-id='firefox.desktop'
+
+[org/gnome/desktop/notifications/application/gitcomet]
+application-id='gitcomet.desktop'
+
+[org/gnome/desktop/notifications/application/gnome-about-panel]
+application-id='gnome-about-panel.desktop'
+
+[org/gnome/desktop/notifications/application/gnome-power-panel]
+application-id='gnome-power-panel.desktop'
+
+[org/gnome/desktop/notifications/application/gnome-printers-panel]
+application-id='gnome-printers-panel.desktop'
+
+[org/gnome/desktop/notifications/application/org-gnome-diskutility]
+application-id='org.gnome.DiskUtility.desktop'
+
+[org/gnome/desktop/notifications/application/org-gnome-nautilus]
+application-id='org.gnome.Nautilus.desktop'
+
+[org/gnome/desktop/notifications/application/org-gnome-showtime]
+application-id='org.gnome.Showtime.desktop'
+
+[org/gnome/desktop/notifications/application/org-gnome-tweaks]
+application-id='org.gnome.tweaks.desktop'
+
+[org/gnome/desktop/notifications/application/org-mozilla-thunderbird-esr]
+application-id='org.mozilla.thunderbird_esr.desktop'
+
+[org/gnome/desktop/notifications/application/org-onlyoffice-desktopeditors]
+application-id='org.onlyoffice.desktopeditors.desktop'
+
+[org/gnome/desktop/notifications/application/org-signal-signal]
+application-id='org.signal.Signal.desktop'
+
+[org/gnome/desktop/notifications/application/tutanota-desktop]
+application-id='tutanota-desktop.desktop'
+
+[org/gnome/desktop/peripherals/keyboard]
+numlock-state=true
+
+[org/gnome/desktop/peripherals/touchpad]
+tap-to-click=true
+two-finger-scrolling-enabled=true
+
+[org/gnome/desktop/screen-time-limits]
+daily-limit-seconds=uint32 28800
+
+[org/gnome/desktop/screensaver]
+color-shading-type='solid'
+picture-options='zoom'
+picture-uri='file:///usr/share/backgrounds/gnome/balls-l.jxl'
+primary-color='#3C3635'
+secondary-color='#E4DAC4'
+
+[org/gnome/desktop/session]
+idle-delay=uint32 0
+
+[org/gnome/desktop/wm/preferences]
+action-middle-click-titlebar='none'
+auto-raise=true
+button-layout='close:appmenu'
+focus-mode='click'
+resize-with-right-button=false
+
+[org/gnome/gnome-session]
+logout-prompt=false
+
+[org/gnome/mutter]
+workspaces-only-on-primary=false
+
+[org/gnome/nautilus/list-view]
+default-column-order=['name', 'size', 'type', 'owner', 'group', 'permissions', 'date_modified', 'date_accessed', 'date_created', 'recency', 'detailed_type']
+default-visible-columns=['name', 'size', 'type', 'date_modified', 'date_created']
+
+[org/gnome/nautilus/preferences]
+default-folder-viewer='list-view'
+migrated-gtk-settings=true
+
+[org/gnome/nautilus/window-state]
+initial-size=(1250, 1040)
+initial-size-file-chooser=(890, 550)
+maximized=false
+
+[org/gnome/power-manager]
+info-history-type='charge'
+info-last-device='/org/freedesktop/UPower/devices/battery_hidpp_battery_0'
+info-stats-type='discharge-accuracy'
+
+[org/gnome/settings-daemon/global-shortcuts]
+applications=['org.jeffvli.feishin']
+
+[org/gnome/settings-daemon/global-shortcuts/org.jeffvli.feishin]
+shortcuts=[('43F8193AA273FD9DD437E5AC9878175C-MediaPlayPause', {'shortcuts': <['AudioPlay']>, 'description': <'feishin shortcut: MediaPlayPause'>}), ('B05666DA858E6B2C62D215D133B13ECC-MediaPrevTrack', {'shortcuts': <['AudioPrev']>, 'description': <'feishin shortcut: MediaPrevTrack'>}), ('C73C79208AD19320D044ECC371835BF3-MediaNextTrack', {'shortcuts': <['AudioNext']>, 'description': <'feishin shortcut: MediaNextTrack'>}), ('CC7157217DBC3E7B96F665E316E4C7DF-MediaStop', {'shortcuts': <['AudioStop']>, 'description': <'feishin shortcut: MediaStop'>})]
+
+[org/gnome/settings-daemon/plugins/color]
+night-light-enabled=false
+night-light-schedule-automatic=false
+night-light-temperature=uint32 4700
+
+[org/gnome/settings-daemon/plugins/housekeeping]
+donation-reminder-last-shown=int64 1796200045705747
+
+[org/gnome/settings-daemon/plugins/power]
+power-button-action='nothing'
+sleep-inactive-ac-type='nothing'
+
+[org/gnome/shell]
+app-picker-layout=[{'Alacritty.desktop': <{'position': <0>}>, 'btop.desktop': <{'position': <1>}>, 'btrfs-assistant.desktop': <{'position': <2>}>, 'arch-update.desktop': <{'position': <3>}>, 'org.cachyos.KernelManager.desktop': <{'position': <4>}>, 'org.gnome.SimpleScan.desktop': <{'position': <5>}>, 'cachyos-pi.desktop': <{'position': <6>}>, 'org.gnome.Calculator.desktop': <{'position': <7>}>, 'org.gnome.Snapshot.desktop': <{'position': <8>}>, 'lstopo.desktop': <{'position': <9>}>, 'Utilities': <{'position': <10>}>, 'System': <{'position': <11>}>, 'limine-snapper-restore.desktop': <{'position': <12>}>, 'org.gnome.Meld.desktop': <{'position': <13>}>, 'micro.desktop': <{'position': <14>}>, 'nvidia-settings.desktop': <{'position': <15>}>, 'org.gnome.PowerStats.desktop': <{'position': <16>}>, 'qv4l2.desktop': <{'position': <17>}>, 'qvidcap.desktop': <{'position': <18>}>, 'org.gnome.Resources.desktop': <{'position': <19>}>, 'org.cachyos.scx-manager.desktop': <{'position': <20>}>}, {'vim.desktop': <{'position': <0>}>, 'org.pulseaudio.pavucontrol.desktop': <{'position': <1>}>, 'org.mozilla.thunderbird_esr.desktop': <{'position': <2>}>, 'io.github.realmazharhussain.GdmSettings.desktop': <{'position': <3>}>, 'io.github.kolunmi.Bazaar.desktop': <{'position': <4>}>, 'com.mattjakeman.ExtensionManager.desktop': <{'position': <5>}>, 'com.github.tchx84.Flatseal.desktop': <{'position': <6>}>, 'com.heroicgameslauncher.hgl.desktop': <{'position': <7>}>, 'cups.desktop': <{'position': <8>}>, 'system-config-printer.desktop': <{'position': <9>}>, 'org.videolan.VLC.desktop': <{'position': <10>}>, 'firefox.desktop': <{'position': <11>}>, 'com.shellyorg.shelly.desktop': <{'position': <12>}>, 'cachyos-hello.desktop': <{'position': <13>}>, 'org.gnome.Extensions.desktop': <{'position': <14>}>, 'exodus.desktop': <{'position': <15>}>, 'com.mitchellh.ghostty.desktop': <{'position': <16>}>, 'mitcad.desktop': <{'position': <17>}>, 'com.github.jeromerobert.pdfarranger.desktop': <{'position': <18>}>, 'com.interversehq.qView.desktop': <{'position': <19>}>, 'io.github.sxyazi.yazi.desktop': <{'position': <20>}>, 'yazi.desktop': <{'position': <21>}>, 'org.signal.Signal.desktop': <{'position': <22>}>, 'com.google.AndroidStudio.desktop': <{'position': <23>}>}, {'chatgpt.desktop': <{'position': <0>}>, 'com.discordapp.Discord.desktop': <{'position': <1>}>, 'io.github.Faugus.faugus-launcher.desktop': <{'position': <2>}>, 'gitcomet.desktop': <{'position': <3>}>, 'io.github.benjamimgois.goverlay.desktop': <{'position': <4>}>, 'net.lutris.Lutris.desktop': <{'position': <5>}>, 'protontricks.desktop': <{'position': <6>}>, 'steam.desktop': <{'position': <7>}>, 'winetricks.desktop': <{'position': <8>}>}]
+disable-user-extensions=false
+disabled-extensions=@as []
+enabled-extensions=['just-perfection-desktop@just-perfection', 'no-overview@fthx']
+favorite-apps=['app.zen_browser.zen.desktop', 'tutanota-desktop-linux.desktop', 'com.valvesoftware.Steam.desktop', 'com.bitwarden.desktop.desktop', 'org.onlyoffice.desktopeditors.desktop', 'org.gnome.Ptyxis.desktop', 'org.jeffvli.feishin.desktop', 'org.gnome.Nautilus.desktop', 'org.gnome.TextEditor.desktop', 'org.gnome.Settings.desktop']
+last-selected-power-profile='performance'
+welcome-dialog-last-shown-version='51.1'
+
+[org/gnome/shell/keybindings]
+screenshot=@as []
+show-screenshot-ui=['<Shift><Super>s']
+
+[org/gnome/tweaks]
+show-extensions-notice=false
+

@@ -65,11 +65,20 @@ ScrollView {
         Repeater {
             model: view.pending ? [] : view.shellRoot.applications
             Rectangle {
+                id: appCard
                 required property var modelData
                 Layout.fillWidth: true
                 implicitHeight: appRow.implicitHeight + 24
                 radius: 12
-                color: Theme.surface
+                color: appPointer.containsMouse ? Theme.hover : Theme.surface
+                MouseArea {
+                    id: appPointer
+                    anchors.fill: parent
+                    enabled: appCard.modelData.state === "Fenster"
+                    hoverEnabled: enabled
+                    cursorShape: enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
+                    onClicked: view.shellRoot.activateApp(appCard.modelData)
+                }
                 RowLayout {
                     id: appRow
                     x: 12
@@ -108,8 +117,8 @@ ScrollView {
                             iconName: "close"
                             description: "Beenden"
                             onClicked: {
-                                view.pending = modelData;
                                 view.force = false;
+                                view.pending = modelData;
                             }
                         }
                         IconButton {
@@ -118,8 +127,8 @@ ScrollView {
                             iconName: "force-stop"
                             description: "Beenden erzwingen"
                             onClicked: {
-                                view.pending = modelData;
                                 view.force = true;
+                                view.pending = modelData;
                             }
                         }
                     }

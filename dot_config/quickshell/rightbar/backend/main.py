@@ -5,7 +5,7 @@ import os
 import subprocess
 import sys
 from gi.repository import GLib
-from applications import apps
+from applications import apps, focus_app
 from battery_status import read_reports
 from bluetooth_agent import BluetoothAgent
 from process_actions import terminate_app
@@ -38,13 +38,15 @@ class Backend:
         action = data.get('action')
         if action == 'refresh':
             self.refresh()
+        elif action == 'focus-app':
+            focus_app(data['pid'], data['start'])
         elif action == 'terminate':
             terminate_app(data['pid'], data['start'], bool(data.get('force')))
             GLib.timeout_add(500, lambda: (self.refresh(), False)[1])
         elif action == 'lock':
             subprocess.Popen(['loginctl', 'lock-session', os.environ['XDG_SESSION_ID']])
-        elif action == 'poweroff':
-            subprocess.Popen(['systemctl', 'poweroff'])
+        elif action in ('reboot', 'poweroff'):
+            subprocess.Popen(['systemctl', action])
         elif action == 'logout':
             subprocess.Popen(['hyprctl', 'dispatch', 'hl.dsp.exit()'])
         elif action == 'pair-response':

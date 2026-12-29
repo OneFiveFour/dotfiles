@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""Hyprland 0.57+: rofi application picker with focus-or-launch behavior.
+Enter focuses the most recently used matching window; Alt+Enter always launches.
+Optional overrides: ~/.config/rofi/focus-or-launch.json
+Example: {"com.google.AndroidStudio.desktop": ["jetbrains-studio"]}
+Requires python-gobject (Gio), rofi and hyprctl.
+"""
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+from gi.repository import Gio
+
+
+def clients():
+    result = subprocess.run(['hyprctl', '-j', 'clients'], capture_output=True, text=True, timeout=5)
+    if result.returncode:
+        raise RuntimeError(result.stderr.strip() or result.stdout.strip())
+    return json.loads(result.stdout)
+
+
+def keys(app, overrides):
+    app_id = app.get_id()
+    values = {app_id.removesuffix('.desktop'), app.get_startup_wm_class() or ''}
+    executable = Path(app.get_executable() or '').name
+    # Shared launchers must never identify an application.
+    if executable not in {'env', 'flatpak', 'sh', 'bash', 'python', 'python3', 'electron', 'java'}:
+        values.add(executable)
+    values.update(overrides.get(app_id, []))
+    return {v.casefold() for v in values if v}
+
+
+def match(app, windows, overrides):
+    identifiers = keys(app, overrides)
+    matches = [w for w in windows if w.get('mapped', True) and
+               identifiers.intersection(str(w.get(k, '')).casefold() for k in ('class', 'initialClass'))]
+    return min(matches, key=lambda w: w.get('focusHistoryID', 999999)) if matches else None
+
+
+def main():
+    config = Path(os.environ.get('XDG_CONFIG_HOME', str(Path.home() / '.config'))) / 'rofi/focus-or-launch.json'
+    overrides = {'com.google.AndroidStudio.desktop': ['jetbrains-studio']}
+    if config.exists():
+        extra = json.loads(config.read_text())
+        if not isinstance(extra, dict) or any(not isinstance(v, list) or any(not isinstance(x, str) for x in v) for v in extra.values()):
+            raise ValueError('Zuordnungen müssen Listen von Fensterklassen sein.')
+        overrides.update(extra)
+    apps = sorted((a for a in Gio.AppInfo.get_all() if a.should_show()),
+                  key=lambda a: (a.get_display_name().casefold(), a.get_id()))
+    windows = clients()  # Fail visibly rather than accidentally opening duplicates.
+    rows = []
+    for app in apps:
+        label = app.get_display_name().replace('\n', ' ').replace('\r', ' ').replace('\x00', '')
+        icon = app.get_icon()
+        row = label + ('  •' if match(app, windows, overrides) else '')
+        if icon:
+            row += '\x00icon\x1f' + icon.to_string()
+        rows.append(row)
+    result = subprocess.run(['rofi', '-dmenu', '-i', '-no-custom', '-format', 'i',
+                             '-p', '', '-show-icons', '-kb-accept-alt', '', '-kb-custom-1', 'Alt+Return'],
+                            input='\n'.join(rows) + '\n', capture_output=True, text=True)
+    if result.returncode not in (0, 10):
+        return
+    index = int(result.stdout.strip())
+    if not 0 <= index < len(apps):
+        return
+    app = apps[index]
+    window = match(app, clients(), overrides) if result.returncode == 0 else None
+    if window:
+        address = window['address']
+        if not isinstance(address, str) or not address.startswith('0x') or any(c not in '0123456789abcdefABCDEF' for c in address[2:]) or len(address) <= 2:
+            raise ValueError('Ungültige Fensteradresse')
+        code = 'hl.dispatch(hl.dsp.focus({window = ' + json.dumps('address:' + address) + '}))'
+        subprocess.run(['hyprctl', 'eval', code], check=True, timeout=5)
+    else:
+        # Gio correctly handles desktop Exec fields, Flatpak and D-Bus activation.
+        app.launch([], None)
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except Exception as exc:
+        print(f'rofi-focus-or-launch: {exc}', file=sys.stderr)
+        subprocess.run(['notify-send', 'Anwendungsstarter', str(exc)], check=False)
+        sys.exit(1)

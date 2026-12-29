@@ -1,0 +1,4 @@
+[[mgr.prepend_keymap]]
+on = [ "g", "o" ]
+run = "cd ~/OpenCloud"
+desc = "Go to OpenCloud"

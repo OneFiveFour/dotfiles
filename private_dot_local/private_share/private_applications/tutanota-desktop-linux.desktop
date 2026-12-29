@@ -1,0 +1,13 @@
+[Desktop Entry]
+Name=Tuta
+Exec="/home/florian/.local/bin/tutanota-desktop-linux.AppImage" %U
+Terminal=false
+Type=Application
+Icon=tutanota-desktop-linux
+StartupWMClass=Tuta
+X-AppImage-Version=362.261023.2.1447
+Comment=The desktop client for Tuta, the secure e-mail, calendar and drive service.
+MimeType=x-scheme-handler/mailto;
+Categories=Network;
+
+TryExec=/home/florian/.local/bin/tutanota-desktop-linux.AppImage

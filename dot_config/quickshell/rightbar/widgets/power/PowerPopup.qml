@@ -6,11 +6,12 @@ import QtQuick.Layouts
 Item {
     id: view
     required property var shellRoot
-    implicitWidth: 2 * Theme.buttonSize + 12
+    implicitWidth: 3 * Theme.buttonSize + 24
     implicitHeight: body.implicitHeight
     function buttonPositions() {
         const lock = lockAction.mapToItem(view, 0, 0);
         const logout = logoutAction.mapToItem(view, 0, 0);
+        const reboot = rebootAction.mapToItem(view, 0, 0);
         return {
             lock: {
                 x: lock.x,
@@ -21,6 +22,11 @@ Item {
                 x: logout.x,
                 y: logout.y,
                 size: logoutAction.width
+            },
+            reboot: {
+                x: reboot.x,
+                y: reboot.y,
+                size: rebootAction.width
             }
         };
     }
@@ -56,6 +62,19 @@ Item {
                 description: "Abmelden"
                 onClicked: {
                     view.shellRoot.command({ action: "logout" });
+                    view.shellRoot.closePopup();
+                }
+            }
+            IconButton {
+                id: rebootAction
+                Layout.preferredWidth: Theme.buttonSize
+                Layout.preferredHeight: Theme.buttonSize
+                Layout.maximumWidth: Theme.buttonSize
+                Layout.maximumHeight: Theme.buttonSize
+                iconName: "reboot"
+                description: "Neu Starten"
+                onClicked: {
+                    view.shellRoot.command({ action: "reboot" });
                     view.shellRoot.closePopup();
                 }
             }

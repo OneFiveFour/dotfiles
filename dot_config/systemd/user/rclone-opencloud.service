@@ -1,0 +1,24 @@
+[Unit]
+Description=OpenCloud WebDAV Mount via rclone
+Documentation=https://rclone.org/commands/rclone_mount/
+
+[Service]
+Type=notify
+
+ExecStart=/usr/bin/rclone mount OpenCloud: %h/OpenCloud \
+    --config %h/.config/rclone/rclone.conf \
+    --cache-dir %h/.cache/rclone-opencloud \
+    --vfs-cache-mode writes \
+    --vfs-cache-max-age 24h \
+    --dir-cache-time 1m \
+    --log-level INFO
+
+ExecStop=/usr/bin/fusermount3 -u %h/OpenCloud
+
+Restart=on-failure
+RestartSec=15
+
+TimeoutStopSec=30
+
+[Install]
+WantedBy=default.target

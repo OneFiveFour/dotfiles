@@ -1,0 +1,2 @@
+io.tangencylabs.solidcraft 0.77.0-1
+openlogi 0.9.0-1

@@ -7,6 +7,10 @@ Status: quickshell ipc -c rightbar call panel status
 Popup öffnen/schließen: quickshell ipc -c rightbar call panel toggle bluetooth
 Log: quickshell log -c rightbar -t 30
 
+Bildschirmwahl: automatisch der Bildschirm mit dem am weitesten rechts liegenden
+Rand (x + Breite). Anschlussnamen spielen keine Rolle; Änderungen der
+Bildschirmpositionen und angeschlossenen Bildschirme werden automatisch verfolgt.
+
 DATEIEN UND VERANTWORTLICHKEITEN
 
 shell.qml                      Einstiegspunkt
@@ -32,7 +36,7 @@ widgets/                       Einzelne Popup-Inhalte
   bluetooth/BluetoothDeviceCard.qml   Eine Gerätekarte einschließlich Verbindung und Akku
   bluetooth/BluetoothIcons.js         Gerätetyp-/Namensmapping
   bluetooth/BatteryModel.js           Auswahl von UPower oder Bluetooth-Akkudaten
-  power/PowerPopup.qml                Sperren und Abmelden
+  power/PowerPopup.qml                Sperren, Abmelden und Neu Starten (Ausschalten direkt in der Leiste)
   sound/SoundPopup.qml                Ausgabe, Mikrofon und Geräteauswahl
   notifications/NotificationsPopup.qml Benachrichtigungsverlauf
   notifications/NotificationActions.js Gemeinsame Karten-/Toast-/Aktionsbehandlung

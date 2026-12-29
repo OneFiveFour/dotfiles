@@ -5,6 +5,7 @@ import datetime
 import json
 import os
 from pathlib import Path
+import re
 import shlex
 import signal
 import subprocess
@@ -13,6 +14,25 @@ import sys
 
 def run(args, **kw):
     return subprocess.run(args, text=True, capture_output=True, **kw)
+
+
+def focus_app(pid, start):
+    pid = int(pid)
+    if not any(p == pid and s == str(start) and state == 'Fenster'
+               for _, p, s, state in apps()):
+        raise ValueError('Für diese App ist kein Fenster mehr verfügbar.')
+
+    clients = json.loads(run(['hyprctl', '-j', 'clients'], timeout=3, check=True).stdout)
+    windows = (client for client in clients
+               if client['pid'] == pid and client.get('mapped', True)
+               and re.fullmatch(r'0x[0-9a-fA-F]+', client.get('address', '')))
+    window = min(windows, key=lambda client: client.get('focusHistoryID', 999999), default=None)
+    if window is None:
+        raise ValueError('Für diese App ist kein Fenster mehr verfügbar.')
+
+    address = json.dumps('address:' + window['address'])
+    run(['hyprctl', 'eval', f'hl.dispatch(hl.dsp.focus({{window = {address}}}))'],
+        timeout=3, check=True)
 
 
 def apps():

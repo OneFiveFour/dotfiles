@@ -1,0 +1,117 @@
+# STARTED AT: 2026-12-29 16:08:10.529071746 +01:00
+# VERSION: 0.36.0
+# ARGS: rate-mirrors --save /tmp/tmp.Vr5e4ZLn35 cachyos
+# FETCHED MIRRORS: 38
+# MIRRORS LEFT AFTER FILTERING: 38
+# STAGE 1: PROBING 16 COUNTRIES...
+# [AT] SpeedTestResult { speed: 24.6 MB/s; elapsed: 265ms; connection_time: 106ms }
+# [HU] SpeedTestResult { speed: 19.8 MB/s; elapsed: 330ms; connection_time: 228ms }
+# [CH] SpeedTestResult { speed: 11.8 MB/s; elapsed: 553ms; connection_time: 125ms }
+# [IT] SpeedTestResult { speed: 4.6 MB/s; elapsed: 1.00s; connection_time: 125ms }
+# [NL] SpeedTestResult { speed: 1.1 MB/s; elapsed: 1.00s; connection_time: 140ms }
+# [FR] SpeedTestResult { speed: 2.1 MB/s; elapsed: 1.00s; connection_time: 158ms }
+# [UK] SpeedTestResult { speed: 4.8 MB/s; elapsed: 1.00s; connection_time: 159ms }
+# [SE] SpeedTestResult { speed: 4.6 MB/s; elapsed: 1.00s; connection_time: 183ms }
+# [GE] SpeedTestResult { speed: 8.7 MB/s; elapsed: 755ms; connection_time: 482ms }
+# [RU] SpeedTestResult { speed: 1.9 MB/s; elapsed: 1.00s; connection_time: 365ms }
+# [FI] SpeedTestResult { speed: 3.6 MB/s; elapsed: 1.00s; connection_time: 404ms }
+# [US] SpeedTestResult { speed: 637.1 KB/s; elapsed: 1.00s; connection_time: 468ms }
+# [KR] SpeedTestResult { speed: 216.5 KB/s; elapsed: 1.00s; connection_time: 658ms }
+# [CA] SpeedTestResult { speed: 4.3 MB/s; elapsed: 1.00s; connection_time: 658ms }
+# [CN] SpeedTestResult { speed: 171.9 KB/s; elapsed: 1.00s; connection_time: 1.60s }
+# [BD] SpeedTestResult { speed: 196.0 KB/s; elapsed: 1.00s; connection_time: 1.70s }
+# [KR] SpeedTestResult { speed: 210.4 KB/s; elapsed: 1.00s; connection_time: 1.73s }
+# STAGE 1: 16/16 COUNTRIES SUCCEEDED
+# 
+# STAGE 2: DEEPENING CH + NEIGHBORS: SE, RU, KR, CN
+# [CH] SpeedTestResult { speed: 35.2 MB/s; elapsed: 185ms; connection_time: 60ms }
+# [CH] SpeedTestResult { speed: 13.2 MB/s; elapsed: 497ms; connection_time: 129ms }
+# [SE] SpeedTestResult { speed: 15.1 MB/s; elapsed: 431ms; connection_time: 246ms }
+# [RU] SpeedTestResult { speed: 7.9 MB/s; elapsed: 830ms; connection_time: 399ms }
+# [RU] SpeedTestResult { speed: 8.9 MB/s; elapsed: 736ms; connection_time: 632ms }
+# [RU] SpeedTestResult { speed: 687.0 KB/s; elapsed: 1.00s; connection_time: 369ms }
+# [KR] SpeedTestResult { speed: 216.3 KB/s; elapsed: 1.00s; connection_time: 639ms }
+# [CN] SpeedTestResult { speed: 237.5 KB/s; elapsed: 1.00s; connection_time: 1.56s }
+# 
+# TESTING UNLABELED MIRRORS
+# SpeedTestResult { speed: 36.0 MB/s; elapsed: 181ms; connection_time: 66ms }
+# SpeedTestResult { speed: 21.3 MB/s; elapsed: 306ms; connection_time: 74ms }
+# SpeedTestResult { speed: 21.5 MB/s; elapsed: 303ms; connection_time: 159ms }
+# SpeedTestResult { speed: 7.7 MB/s; elapsed: 849ms; connection_time: 103ms }
+# TOO FEW BYTES LOADED https://cachyos.mirror.sahil.world/repo/
+# SpeedTestResult { speed: 4.2 MB/s; elapsed: 1.00s; connection_time: 107ms }
+# SpeedTestResult { speed: 1.6 MB/s; elapsed: 1.00s; connection_time: 248ms }
+# SpeedTestResult { speed: 472.9 KB/s; elapsed: 1.00s; connection_time: 558ms }
+# 
+# RE-TESTING TOP MIRRORS
+# SpeedTestResult { speed: 48.3 MB/s; elapsed: 135ms; connection_time: 54ms }
+# [CH] SpeedTestResult { speed: 36.0 MB/s; elapsed: 181ms; connection_time: 52ms }
+# [AT] SpeedTestResult { speed: 32.9 MB/s; elapsed: 198ms; connection_time: 75ms }
+# SpeedTestResult { speed: 45.7 MB/s; elapsed: 143ms; connection_time: 52ms }
+# SpeedTestResult { speed: 45.8 MB/s; elapsed: 142ms; connection_time: 36ms }
+# ==== RESULTS ====
+#   1. SpeedTestResult { speed: 48.3 MB/s; elapsed: 135ms; connection_time: 54ms } -> https://mirrors.logal.dev/cachyos/repo/
+#   2. SpeedTestResult { speed: 45.8 MB/s; elapsed: 142ms; connection_time: 36ms } -> https://cdn77.cachyos.org/repo/
+#   3. SpeedTestResult { speed: 45.7 MB/s; elapsed: 143ms; connection_time: 52ms } -> https://mirror.krfoss.org/cachyos/repo/
+#   4. [CH] SpeedTestResult { speed: 36.0 MB/s; elapsed: 181ms; connection_time: 52ms } -> https://mirror.init7.net/cachyos/repo/
+#   5. [AT] SpeedTestResult { speed: 32.9 MB/s; elapsed: 198ms; connection_time: 75ms } -> https://at.cachyos.org/repo/
+#   6. [HU] SpeedTestResult { speed: 19.8 MB/s; elapsed: 330ms; connection_time: 228ms } -> https://mirror.bali0531.hu/repo/
+#   7. [SE] SpeedTestResult { speed: 15.1 MB/s; elapsed: 431ms; connection_time: 246ms } -> https://cachyos.dynamict.se/repo/
+#   8. [CH] SpeedTestResult { speed: 13.2 MB/s; elapsed: 497ms; connection_time: 129ms } -> https://mirror.hb9hil.org/cachyos/repo/
+#   9. [CH] SpeedTestResult { speed: 11.8 MB/s; elapsed: 553ms; connection_time: 125ms } -> https://mirror.arch-linux.ch/cachyos/repo/
+#  10. [RU] SpeedTestResult { speed: 8.9 MB/s; elapsed: 736ms; connection_time: 632ms } -> https://wan.metrosg.ru/cachyos/repo/
+#  11. [GE] SpeedTestResult { speed: 8.7 MB/s; elapsed: 755ms; connection_time: 482ms } -> https://cachyos.grena.ge//cachyos/repo/
+#  12. [RU] SpeedTestResult { speed: 7.9 MB/s; elapsed: 830ms; connection_time: 399ms } -> https://mirror.jura12.ru/repo/
+#  13. SpeedTestResult { speed: 7.7 MB/s; elapsed: 849ms; connection_time: 103ms } -> https://mirror6.krfoss.org/cachyos/repo/
+#  14. [UK] SpeedTestResult { speed: 4.8 MB/s; elapsed: 1.00s; connection_time: 159ms } -> https://repo.c48.uk/cachyos/repo/
+#  15. [IT] SpeedTestResult { speed: 4.6 MB/s; elapsed: 1.00s; connection_time: 125ms } -> https://cachyos-mirror.m1k.cloud/repo/
+#  16. [SE] SpeedTestResult { speed: 4.6 MB/s; elapsed: 1.00s; connection_time: 183ms } -> https://mirror.zyner.org/cachyos/repo/
+#  17. [CA] SpeedTestResult { speed: 4.3 MB/s; elapsed: 1.00s; connection_time: 658ms } -> https://ca.mirror.cx/cachyos/repo/
+#  18. SpeedTestResult { speed: 4.2 MB/s; elapsed: 1.00s; connection_time: 107ms } -> https://mirror5.krfoss.org/cachyos/repo/
+#  19. [FI] SpeedTestResult { speed: 3.6 MB/s; elapsed: 1.00s; connection_time: 404ms } -> https://cachyos.doridian.net/repo/
+#  20. [FR] SpeedTestResult { speed: 2.1 MB/s; elapsed: 1.00s; connection_time: 158ms } -> https://mirror.fwwhub.fr/cachyos/repo/
+#  21. [RU] SpeedTestResult { speed: 1.9 MB/s; elapsed: 1.00s; connection_time: 365ms } -> https://archlinux.gay/cachy/repo/
+#  22. SpeedTestResult { speed: 1.6 MB/s; elapsed: 1.00s; connection_time: 248ms } -> https://download.cachyos.org/repo/
+#  23. [NL] SpeedTestResult { speed: 1.1 MB/s; elapsed: 1.00s; connection_time: 140ms } -> https://nl.mirror.cx/cachyos/repo/
+#  24. [RU] SpeedTestResult { speed: 687.0 KB/s; elapsed: 1.00s; connection_time: 369ms } -> https://mirror.cachy-arch.ru/cachyos/repo/
+#  25. [US] SpeedTestResult { speed: 637.1 KB/s; elapsed: 1.00s; connection_time: 468ms } -> https://mirrors.lansing2600.org/cachyos/repo/
+#  26. SpeedTestResult { speed: 472.9 KB/s; elapsed: 1.00s; connection_time: 558ms } -> https://cdn.lansing2600.org/cachyos/repo/
+#  27. [CN] SpeedTestResult { speed: 237.5 KB/s; elapsed: 1.00s; connection_time: 1.56s } -> https://mirrors.ustc.edu.cn/cachyos/repo/
+#  28. [KR] SpeedTestResult { speed: 216.5 KB/s; elapsed: 1.00s; connection_time: 658ms } -> https://mirror.keiminem.com/cachyos/repo/
+#  29. [KR] SpeedTestResult { speed: 216.3 KB/s; elapsed: 1.00s; connection_time: 639ms } -> https://mirror2.keiminem.com/cachyos/repo/
+#  30. [KR] SpeedTestResult { speed: 210.4 KB/s; elapsed: 1.00s; connection_time: 1.73s } -> https://mirror.pileus.kr/cachyos/repo/
+#  31. [BD] SpeedTestResult { speed: 196.0 KB/s; elapsed: 1.00s; connection_time: 1.70s } -> https://mirror.limda.net/cachy/repo/
+#  32. [CN] SpeedTestResult { speed: 171.9 KB/s; elapsed: 1.00s; connection_time: 1.60s } -> https://mirror.nju.edu.cn/cachyos/repo/
+# FINISHED AT: 2026-12-29 16:08:17.355528506 +01:00 (9.76s)
+Server = https://mirrors.logal.dev/cachyos/repo/$arch/$repo
+Server = https://cdn77.cachyos.org/repo/$arch/$repo
+Server = https://mirror.krfoss.org/cachyos/repo/$arch/$repo
+Server = https://mirror.init7.net/cachyos/repo/$arch/$repo
+Server = https://at.cachyos.org/repo/$arch/$repo
+Server = https://mirror.bali0531.hu/repo/$arch/$repo
+Server = https://cachyos.dynamict.se/repo/$arch/$repo
+Server = https://mirror.hb9hil.org/cachyos/repo/$arch/$repo
+Server = https://mirror.arch-linux.ch/cachyos/repo/$arch/$repo
+Server = https://wan.metrosg.ru/cachyos/repo/$arch/$repo
+Server = https://cachyos.grena.ge//cachyos/repo/$arch/$repo
+Server = https://mirror.jura12.ru/repo/$arch/$repo
+Server = https://mirror6.krfoss.org/cachyos/repo/$arch/$repo
+Server = https://repo.c48.uk/cachyos/repo/$arch/$repo
+Server = https://cachyos-mirror.m1k.cloud/repo/$arch/$repo
+Server = https://mirror.zyner.org/cachyos/repo/$arch/$repo
+Server = https://ca.mirror.cx/cachyos/repo/$arch/$repo
+Server = https://mirror5.krfoss.org/cachyos/repo/$arch/$repo
+Server = https://cachyos.doridian.net/repo/$arch/$repo
+Server = https://mirror.fwwhub.fr/cachyos/repo/$arch/$repo
+Server = https://archlinux.gay/cachy/repo/$arch/$repo
+Server = https://download.cachyos.org/repo/$arch/$repo
+Server = https://nl.mirror.cx/cachyos/repo/$arch/$repo
+Server = https://mirror.cachy-arch.ru/cachyos/repo/$arch/$repo
+Server = https://mirrors.lansing2600.org/cachyos/repo/$arch/$repo
+Server = https://cdn.lansing2600.org/cachyos/repo/$arch/$repo
+Server = https://mirrors.ustc.edu.cn/cachyos/repo/$arch/$repo
+Server = https://mirror.keiminem.com/cachyos/repo/$arch/$repo
+Server = https://mirror2.keiminem.com/cachyos/repo/$arch/$repo
+Server = https://mirror.pileus.kr/cachyos/repo/$arch/$repo
+Server = https://mirror.limda.net/cachy/repo/$arch/$repo
+Server = https://mirror.nju.edu.cn/cachyos/repo/$arch/$repo

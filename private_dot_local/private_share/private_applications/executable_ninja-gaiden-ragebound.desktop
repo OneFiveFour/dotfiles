@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=NINJA GAIDEN Ragebound
+Exec=/usr/bin/faugus-launcher --game ninja-gaiden-ragebound
+Icon=/home/florian/.local/share/faugus-launcher/icons/ninja-gaiden-ragebound.png
+Type=Application
+Categories=Game;
+Path=/home/florian/Faugus/default/drive_c/GOG Games/NINJA GAIDEN Ragebound
+StartupWMClass=steam_app_faugus80f6638f
